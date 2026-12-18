@@ -1,0 +1,5 @@
+numpy>=1.24
+scipy>=1.10
+soundfile>=0.13
+audiomentations>=0.43,<0.44
+fast-mp3-augment>=0.2

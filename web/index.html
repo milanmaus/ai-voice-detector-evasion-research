@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VAI · Audio deepfake detector evasion research</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script id="params" type="application/json">{{PARAMS}}</script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-13v16m4-11v6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v5h18v-5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v5h18v-5"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><svg><use href="#wave"/></svg>VAI</div>
+    <h1>Speech robustness suite</h1>
+    <span class="local">Local session</span>
+    <a class="repo" href="https://github.com/milanmaus/ai-voice-detector-evasion-research" target="_blank" rel="noopener noreferrer">GitHub <svg><use href="#arrow"/></svg></a>
+  </header>
+  <main>
+    <section class="deck" aria-label="Audio comparison" id="deck">
+      <div class="source">
+        <svg><use href="#wave"/></svg>
+        <div class="file">
+          <h2 id="filename">Loading demo…</h2>
+          <span id="metadata"></span>
+        </div>
+        <input id="file" type="file" accept=".wav,.flac,.ogg,.mp3,.aiff,audio/*" hidden>
+        <button id="browse"><svg><use href="#upload"/></svg>Open file</button>
+      </div>
+      <div class="track" id="original">
+        <div class="transport">
+          <button disabled aria-label="Play original"></button>
+          <h3>Original</h3>
+          <span class="time"></span>
+        </div>
+        <div class="timeline">
+          <canvas aria-hidden="true"></canvas>
+          <input type="range" min="0" max="1000" value="0" aria-label="Seek original" disabled>
+        </div>
+        <audio preload="metadata"></audio>
+      </div>
+      <div class="track" id="processed">
+        <div class="transport">
+          <button disabled aria-label="Play processed"></button>
+          <h3>Processed</h3>
+          <span class="time"></span>
+        </div>
+        <div class="timeline">
+          <canvas aria-hidden="true"></canvas>
+          <input type="range" min="0" max="1000" value="0" aria-label="Seek processed" disabled>
+          <span id="empty">Run a mode to compare audio</span>
+        </div>
+        <audio preload="metadata"></audio>
+      </div>
+      <div class="deck-foot">
+        <span id="status" role="status">Drop a recording here</span>
+        <button id="reuse" hidden>Reuse seed</button>
+        <a id="downloadLink" download hidden><svg><use href="#download"/></svg>Save WAV</a>
+      </div>
+    </section>
+    <form id="settings">
+      <div class="row"><h2>Augmentation</h2><button type="button" class="quiet" id="defaults"><svg><use href="#reset"/></svg>Reset</button></div>
+      <div class="modes" role="radiogroup" aria-label="Augmentation mode">
+        <label><input type="radio" name="mode" value="A" checked><b>A</b>Room</label>
+        <label><input type="radio" name="mode" value="B"><b>B</b>Codec</label>
+        <label><input type="radio" name="mode" value="C"><b>C</b>Channel</label>
+      </div>
+      <p id="description"></p>
+      <div id="sliders"></div>
+      <div class="row seed">
+        <label for="seed">Random seed</label>
+        <input id="seed" placeholder="Auto" inputmode="numeric" pattern="[0-9]+" title="Use a non-negative integer, or leave empty for a new seed.">
+      </div>
+      <button id="run" disabled><svg><use href="#wave"/></svg><span>Run augmentation</span></button>
+    </form>
+    <section class="command">
+      <div class="row"><h2><span aria-hidden="true">›_</span> CLI command</h2><button class="quiet" id="copyCommand"><svg><use href="#copy"/></svg><span>Copy</span></button></div>
+      <code id="command"></code>
+    </section>
+    <footer>
+      <span>Drop a recording on the player to replace the source.</span>
+      <a id="saveDemo" class="quiet" href="/demo.wav" download="demo.wav" hidden>Save demo.wav <svg><use href="#download"/></svg></a>
+      <button class="quiet" id="demo" hidden>Load demo</button>
+    </footer>
+  </main>
+</body>
+</html>
